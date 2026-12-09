@@ -30,3 +30,19 @@ Track bundled synthetic fixtures and code; never commit the working cache, crede
 virtual environments, or LMS materials. Dependency installation may require internet;
 the lab data path does not. The separate optional integration script needs a fresh
 `nyc_taxi_lab03_test` database. No real TLC data or full historical archive is required.
+
+## Lab 03 outcome
+
+- All four TODOs implemented: load/skip/replace policy, atomic monthly replacement with
+  success ledger, inclusive month-range loop, and atomic CDC applier with checkpoint.
+- Unit tests: 9 passed.
+- Initial load of January, February and March from bundled samples; unchanged reruns
+  were skipped by checksum.
+- Corrected January: a simulated failure after DELETE rolled back, leaving the previous data
+  and ledger intact (failure recorded separately); the normal retry replaced January and the
+  rerun skipped.
+- Final taxi state: 3 months loaded, 6 trips, 103.00 total fares. dbt build passed
+  (PASS=17, ERROR=0) and the fact table and daily report reconcile (March unknown pickup
+  shown as Unknown).
+- CDC demo: insert, update and delete events applied to the target, source and target
+  match, and replay changes nothing.
